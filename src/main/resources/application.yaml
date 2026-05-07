@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: audit-management-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/audit-management
+
+  Kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: audit-group
+      auto-offset-reset: latest
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+            value:
+              default:
+                type: com.audit.management.dto.AuditEvent
+            use:
+              type:
+                headers: false
+
+server:
+  port: 8083
